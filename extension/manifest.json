@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Agent Bridge",
+  "version": "0.4.1",
+  "description": "Lets a coding agent on another machine list, open and drive tabs in this Chrome profile through the chromectl daemon.",
+  "minimum_chrome_version": "125",
+  "permissions": ["debugger", "tabs", "storage", "alarms", "webNavigation", "tabGroups", "downloads"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Agent Bridge",
+    "default_popup": "popup.html"
+  },
+  "options_page": "popup.html"
+}

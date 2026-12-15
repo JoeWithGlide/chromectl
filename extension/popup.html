@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Agent Bridge</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --muted: #6b7280;
+        --line: #d1d5db;
+        --ok: #16a34a;
+        --warn: #d97706;
+        --off: #9ca3af;
+      }
+      body {
+        font: 13px/1.45 system-ui, sans-serif;
+        width: 320px;
+        margin: 0;
+        padding: 14px;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 10px;
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--off);
+        flex: none;
+      }
+      .dot.connected {
+        background: var(--ok);
+      }
+      .dot.paused {
+        background: var(--warn);
+      }
+      #detail {
+        color: var(--muted);
+        min-height: 18px;
+        margin-bottom: 12px;
+        overflow-wrap: anywhere;
+      }
+      label {
+        display: block;
+        margin: 10px 0 4px;
+        font-weight: 600;
+      }
+      input,
+      select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px 8px;
+        font: inherit;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+      }
+      .hint {
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      button {
+        flex: 1;
+        padding: 7px 10px;
+        font: inherit;
+        font-weight: 600;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Agent Bridge</h1>
+    <div class="status"><span class="dot" id="dot"></span><span id="state">…</span></div>
+    <div id="detail"></div>
+
+    <label for="mode">Agents may drive</label>
+    <select id="mode">
+      <option value="agent-window">Only tabs they opened</option>
+      <option value="all-tabs">All tabs in this profile</option>
+    </select>
+    <div class="hint">Each agent owns the tabs it opens and cannot touch another agent's. They can always list every open tab's title and URL.</div>
+
+    <label for="url">Server URL</label>
+    <input id="url" spellcheck="false" placeholder="ws://host:9737/ext" />
+    <label for="token">Token</label>
+    <input id="token" type="password" spellcheck="false" />
+
+    <div class="row">
+      <button id="pause"></button>
+      <button id="save" class="primary">Save</button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

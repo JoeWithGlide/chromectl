@@ -1,0 +1,4 @@
+#!/bin/sh
+# Resolve symlinks so this works when linked onto PATH.
+self=$(readlink -f "$0")
+exec bun "$(dirname "$self")/../server/cli.ts" "$@"

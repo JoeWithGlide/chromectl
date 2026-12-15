@@ -1,0 +1,6 @@
+# Holds the extension token.
+extension/config.json
+# Generated package (contains the token), update feed and policy file.
+dist/
+# Screenshots of real accounts taken while testing; keep them out of the repository.
+demo/*.png
